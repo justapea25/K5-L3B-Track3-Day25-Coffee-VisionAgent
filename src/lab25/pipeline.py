@@ -62,7 +62,7 @@ def enforce_consistency(fields: dict, box_norm1000) -> dict:
         return abstain("MISSING_EVIDENCE", f"{decision} nhưng không có box -> ABSTAIN")
     try:
         box = [int(round(float(v))) for v in box_norm1000]
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):  # NaN -> ValueError, ±Infinity -> OverflowError
         return abstain("MISSING_EVIDENCE", f"box không đọc được ({box_norm1000!r}) -> ABSTAIN")
     errs = box_errors(box)
     if errs:
