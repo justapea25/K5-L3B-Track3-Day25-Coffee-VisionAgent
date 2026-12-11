@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | 1 | Dau Hoang Minh | 2A202604011 | Infra & Sweep Lead | Host endpoint, chạy toàn bộ lệnh gọi model, code TODO trong src/lab25, 9 ảnh BYOD + gold, mục 3 report |
 | 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
+| 3 | Hoang Xuan Linh | 2A202604017 | Core Pipeline Lead | Rà soát pipeline.py / overlay.py, fix `enforce_consistency` (box Infinity), kiểm tra overlay main, mục 4 và 7 report |
 | 4 | TODO | TODO | Stress Test & QA Lead | TODO |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
@@ -25,6 +25,21 @@ Data & Probe Lead viết `src/lab25/geometry.py` (kể cả `wilson_ci`) và Bư
 INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
 
 Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành họ tên không dấu và MSSV của mình, rồi **tự** điền.
+
+## HoangXuanLinh-2A202604017
+
+- Vai trò: Core Pipeline Lead (`src/lab25/pipeline.py`, `src/lab25/overlay.py`; mục 4 và 7 của report).
+- Phần đã làm (file / commit):
+  - Rà soát `enforce_consistency` và `draw_overlay`, chạy các test liên quan trong `tests/test_public.py` (pass).
+  - `9212ced` — sửa `enforce_consistency`: box chứa `Infinity` gây `OverflowError` làm dừng cả lệnh `main`; nay được ép thành ABSTAIN + `MISSING_EVIDENCE` như các box không hợp lệ khác.
+  - Kiểm tra overlay (gold xanh / pred đỏ) của 3 ảnh main sau khi chạy `main`; viết mục 4 (bảng per-image, mIoU 0.285, Decision Accuracy 3/3 nhưng Strict Joint chỉ 1/3, bảng 2×2) và mục 7 (ca chữ viết tay `pod_01`, trace `a5bd4857a5394d59`: quyết định đúng nhưng khoanh cả tờ phiếu thay vì chữ ký, tức lỗi grounding).
+- Điều đã hiểu được:
+  - Pipeline chỉ được đọc các trường INPUT của gold (`_inputs_only`), không bao giờ đọc `gold_box` / `gold_decision`, để tránh rò đáp án.
+  - `enforce_consistency` là lớp an toàn sau model: APPROVE/REJECT mà không có box hợp lệ (thiếu, sai thứ tự, ngoài 0–1000, diện tích ngoài (0.2%, 90%)) thì bị ép thành ABSTAIN. Quyết định không có bằng chứng định vị được thì không được tin, và mỗi lần sửa đều ghi lại ở `consistency_fix`.
+  - Overlay phải xoay ảnh theo EXIF trước khi vẽ, nếu không box 0–1000 sẽ lệch so với ảnh người xem thấy; độ dày nét tỉ lệ theo kích thước ảnh để vẫn nhìn rõ trên ảnh độ phân giải cao.
+  - Decision đúng nhưng box sai (IoU < 0.5) là lỗi nguy hiểm nhất vì trông như đúng, nên cần báo riêng Strict Joint Pass chứ không chỉ Decision Accuracy.
+- Khó khăn và cách xử lý:
+  - Chỉ một máy được gọi model để không gãy hash chain của `raw_traces.jsonl`, nên tôi không tự chạy lại `main`; tôi kiểm tra code bằng test offline và chờ kết quả từ người chạy rồi mới phân tích.
 
 ## HoVaTen-MSSV
 
