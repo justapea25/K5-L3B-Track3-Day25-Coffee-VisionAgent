@@ -10,3 +10,4 @@ outputs/
 gradebook/
 .env
 *.zip
+playground/
