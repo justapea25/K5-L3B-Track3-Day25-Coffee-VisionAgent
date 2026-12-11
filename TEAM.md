@@ -41,13 +41,6 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Khó khăn và cách xử lý:
   - Chỉ một máy được gọi model để không gãy hash chain của `raw_traces.jsonl`, nên tôi không tự chạy lại `main`; tôi kiểm tra code bằng test offline và chờ kết quả từ người chạy rồi mới phân tích.
 
-## HoVaTen-MSSV
-
-- Vai trò:
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
-
 ## DauHoangMinh-2A202604011
 
 - **Vai trò:** Infra & Sweep Lead (@justapea25). Chủ repo nhóm, là người duy nhất chạy lệnh gọi model.
