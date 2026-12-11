@@ -28,9 +28,28 @@ kết luận inferred_scale / inferred_order và vì sao.
 
 ## 3. Token-Budget Sweep
 
-TODO: bảng token_sweep.csv; nhận xét max_pixels → visual_tokens / latency / memory.
-**Sweet spot** = max_pixels thấp nhất mà box hư hại còn sống (IoU ≥ 0.5). Đây là cấu hình nhóm khuyến nghị.
-Main và stress không gửi max_pixels, nên các prediction đó chạy ở mặc định của notebook (401408).
+Ảnh `sweep_damage` (1152×864): thùng carton chụp xa, vết rách nhỏ ở góc dưới phải (gold `[608, 732, 668, 820]`, chiếm khoảng 0,5% diện tích ảnh).
+Cả 4 lần gọi dùng cùng ảnh, cùng prompt (`prompt_sha256 = 006792c4…`), chỉ đổi `max_pixels`. Telemetry lấy từ server Colab (T4).
+
+| max_pixels | ảnh sau resize | visual_tokens | latency_ms (server) | peak_memory_mb | pred_box_norm1000 | label model trả | IoU | survived | trace_id |
+|---|---|---|---|---|---|---|---|---|---|
+| 100352 | 352×256 | 88 | 3355.4 | 2883.5 | [335, 377, 702, 829] | `package` | 0.0318 | ✗ | 8ee39d2b92874400 |
+| 200704 | 512×384 | 192 | 3386.1 | 2911.7 | [332, 379, 703, 825] | `package` | 0.0319 | ✗ | e18b7b3f602841bc |
+| 401408 | 704×544 | 374 | 3826.3 | 2959.7 | [333, 380, 703, 827] | `package` | 0.0319 | ✗ | 4bb0f878979e4e50 |
+| 802816 | 1024×768 | 768 | 3800.0 | 3086.4 | [597, 728, 673, 814] | `tear` | 0.7135 | ✓ | f686cb1dfa6f4e80 |
+
+**Nhận xét:**
+- **Visual tokens** tăng gần tuyến tính theo `max_pixels` (88 → 768, ×8,7 khi pixel ×8). Mỗi token ứng với một ô 32×32 sau resize (patch 16 × merge 2), ví dụ 1024×768 / 32² = 768.
+- **Latency** gần như không đổi: 3355 → 3800 ms (+13%) dù số token gấp gần 9 lần. Với 1 ảnh và câu trả lời ngắn (~40 token), thời gian chủ yếu nằm ở phần sinh chữ và overhead của server, không nằm ở việc mã hoá ảnh. Mức 401408 chậm hơn 802816 một chút (3826 so với 3800 ms); đây là nhiễu do mỗi mức chỉ đo 1 lần.
+- **Bộ nhớ** tăng ít: 2884 → 3086 MB (+7%), vẫn xa giới hạn 15 GB của T4. Lần chạy này không bị OOM ở 802816.
+- **Chất lượng box đổi theo kiểu bậc thang, không tăng dần.** Ở 3 mức thấp, model không nhìn ra vết rách: `raw_response` gắn nhãn `package` và khoanh nguyên mặt thùng, box gần như giống hệt nhau (IoU ≈ 0,03). Ở 802816, vết rách chiếm khoảng 61×68 px sau resize (so với chỉ ~21×23 px ở 352×256), model chuyển sang nhãn `tear` và khoanh đúng chỗ (IoU 0,71).
+
+**Sweet spot: `max_pixels = 802816`.** Đây là mức thấp nhất mà box hư hại còn sống (IoU ≥ 0,5), và là cấu hình nhóm khuyến nghị cho ảnh có bằng chứng nhỏ. Cái giá phải trả nhỏ: +13% latency, +7% bộ nhớ so với mức thấp nhất.
+
+**Giới hạn:**
+- Ảnh gốc chỉ khoảng 995k pixel, nên 802816 đã gần độ phân giải gốc. Nhóm không đo được mức cao hơn có cải thiện thêm hay không.
+- Mỗi mức chỉ chạy 1 lần trên 1 ảnh, nên latency chỉ mang tính minh hoạ, và ngưỡng "sống" có thể nằm đâu đó giữa 401408 và 802816.
+- Main và stress không gửi `max_pixels`, nên các prediction đó chạy ở mặc định của notebook (401408). Theo bảng này, đó đúng là mức mà vết rách nhỏ bị bỏ sót. Main vẫn ổn với `dmg_01` vì vùng hư hại ở đó lớn (IoU 0,839), nhưng bằng chứng nhỏ như chữ ký POD hay một dòng trên hoá đơn có nguy cơ bị ảnh hưởng (xem mục 4 và 7).
 
 ## 4. Region IoU & Decision Accuracy
 
