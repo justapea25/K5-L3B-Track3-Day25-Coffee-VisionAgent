@@ -12,10 +12,10 @@
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
-| Dau Hoang Minh | 2A202604011 | Infra & Sweep Lead | Host endpoint, chạy toàn bộ lệnh gọi model (probe/sweep/main/stress), code TODO trong src/lab25, 8 ảnh BYOD + gold, mục 3 |
+| Dau Hoang Minh | 2A202604011 | Infra & Sweep Lead | Host endpoint, chạy toàn bộ lệnh gọi model (probe/sweep/main/stress), các hàm cần viết trong src/lab25, 9 ảnh BYOD + gold, mục 3 |
 | TODO | TODO | Data & Probe Lead | TODO |
 | Hoang Xuan Linh | 2A202604017 | Core Pipeline Lead | Rà soát pipeline.py / overlay.py, fix `enforce_consistency` (box Infinity), kiểm tra overlay main, mục 4 và 7 |
-| TODO | TODO | Stress Test & QA Lead | TODO |
+| Tran Van Tuan | 2A202604092 | Stress Test & QA Lead | Rà soát stress test, viết mục 5, 6 và 8 |
 
 ## 1. Dataset (BYOD)
 

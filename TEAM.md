@@ -1,8 +1,8 @@
 # TEAM — Lab 25 Vision Agent
 
 - **Tên nhóm:** Coffee
-- **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
-- **Link repo nhóm:** TODO
+- **Level/lớp:** K5-L3B
+- **Link repo nhóm:** https://github.com/justapea25/K5-L3B-Track3-Day25-Coffee-VisionAgent
 
 > Thông tin thành viên ở đây phải khớp `submission/group_info.json` và mục 0 của `submission/report.md` (họ tên, MSSV, vai trò).
 > Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
@@ -11,7 +11,7 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | Dau Hoang Minh | 2A202604011 | Infra & Sweep Lead | Host endpoint, chạy toàn bộ lệnh gọi model, code TODO trong src/lab25, 9 ảnh BYOD + gold, mục 3 report |
+| 1 | Dau Hoang Minh | 2A202604011 | Infra & Sweep Lead | Host endpoint, chạy toàn bộ lệnh gọi model, các hàm cần viết trong src/lab25, 9 ảnh BYOD + gold, mục 3 report |
 | 2 | TODO | TODO | Data & Probe Lead | TODO |
 | 3 | Hoang Xuan Linh | 2A202604017 | Core Pipeline Lead | Rà soát pipeline.py / overlay.py, fix `enforce_consistency` (box Infinity), kiểm tra overlay main, mục 4 và 7 report |
 | 4 | Tran Van Tuan | 2A202604092 | Stress Test & QA Lead | Rà soát stress test, viết mục 5, 6 và 8 của report |
