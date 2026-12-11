@@ -12,7 +12,7 @@
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
 | 1 | Dau Hoang Minh | 2A202604011 | Infra & Sweep Lead | Host endpoint, chạy toàn bộ lệnh gọi model, các hàm cần viết trong src/lab25, 9 ảnh BYOD + gold, mục 3 report |
-| 2 | TODO | TODO | Data & Probe Lead | TODO |
+| 2 | Nguyễn Bảo Duy | 2A202603890 | Data & Probe Lead | 4 ảnh damage + gold, mục 1 và 2 report |
 | 3 | Hoang Xuan Linh | 2A202604017 | Core Pipeline Lead | Rà soát pipeline.py / overlay.py, fix `enforce_consistency` (box Infinity), kiểm tra overlay main, mục 4 và 7 report |
 | 4 | Tran Van Tuan | 2A202604092 | Stress Test & QA Lead | Rà soát stress test, viết mục 5, 6 và 8 của report |
 
@@ -79,3 +79,19 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
   - Phòng thủ Zero-Trust và bộ dò injection riêng có thể chặn prompt injection, nhưng cần thêm ảnh sạch để đo false abstain/false-positive.
 - Khó khăn và cách xử lý:
   - Dữ liệu stress nhỏ nên khó rút ra kết luận tổng quát; xử lý bằng cách ghi rõ giới hạn bằng chứng, không suy diễn vượt quá dữ liệu đã đo.
+
+## NguyenBaoDuy-2A202603890
+
+- **Vai trò:** Data & Probe Lead (@baoduy2048). Phụ trách `src/lab25/geometry.py`, `src/lab25/probe.py`, `submission/converter.py`; mục 1 và 2 của report.
+- **Phần đã làm (file / commit):**
+  - 4 ảnh damage và gold box: `probe_damage`, `sweep_damage`, `dmg_01`, `abs_blur_damage` — `d70af97` (được merge ở `108436e`). Các ảnh được tạo lại từ ảnh thùng hàng thật.
+  - Viết mục 1 (Dataset) và mục 2 (Convention Probe) của `submission/report.md`.
+- **Điều đã hiểu được:**
+  - Probe thử 6 giả thuyết (3 thang đo × 2 thứ tự trục): quy đổi cùng một `raw_box` theo từng giả thuyết rồi chọn cái có mean IoU với gold cao nhất. Kết quả là `norm1000` / `xyxy` (0.324, giả thuyết đứng thứ hai chỉ 0.04).
+  - Mean IoU thấp không có nghĩa là converter sai. `probe_damage` đạt IoU 0.87, còn `probe_pod` chỉ 0.01 vì model khoanh cả tờ phiếu thay vì chữ ký. Đây là lỗi định vị, khác với lỗi quy ước toạ độ.
+  - Nếu model trả pixel tuyệt đối thì phải chia cho kích thước ảnh sau khi server resize (ví dụ 704×544), không phải ảnh gốc (1152×864).
+  - Với N=3, khoảng tin cậy Wilson rất rộng: đúng 3/3 vẫn chỉ cho khoảng [0.44, 1.00], nên không thể kết luận model đúng 100%.
+- **Khó khăn và cách xử lý:**
+  - Ảnh injection của tôi trùng tên với ảnh của Minh, và `inj_pod` của tôi sai thiết kế (có thùng hàng, mẩu giấy xúi REJECT nên không khớp gold). Nhóm dùng bản của Minh.
+  - Bản `abs_blur_damage` đầu tiên chưa đủ mờ và không thấy vết hỏng, nên tôi thay bằng bản mờ nặng hơn.
+  - Nhánh đầu tiên của tôi bị conflict `gold.jsonl` với `develop` vì giữ SHA cũ của `abs_occluded_invoice`. Cách xử lý là tách nhánh mới từ `develop`, giữ nguyên các dòng của nhóm và chỉ thêm dòng của mình.
