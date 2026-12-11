@@ -12,7 +12,7 @@
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
-| TODO | TODO | Infra & Sweep Lead | TODO |
+| Dau Hoang Minh | 2A202604011 | Infra & Sweep Lead | Host endpoint, chạy toàn bộ lệnh gọi model (probe/sweep/main/stress), code TODO trong src/lab25, 8 ảnh BYOD + gold, mục 3 |
 | TODO | TODO | Data & Probe Lead | TODO |
 | TODO | TODO | Core Pipeline Lead | TODO |
 | TODO | TODO | Stress Test & QA Lead | TODO |

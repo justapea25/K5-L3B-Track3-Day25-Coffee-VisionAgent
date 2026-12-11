@@ -11,7 +11,7 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
+| 1 | Dau Hoang Minh | 2A202604011 | Infra & Sweep Lead | Host endpoint, chạy toàn bộ lệnh gọi model, code TODO trong src/lab25, 9 ảnh BYOD + gold, mục 3 report |
 | 2 | TODO | TODO | Data & Probe Lead | TODO |
 | 3 | TODO | TODO | Core Pipeline Lead | TODO |
 | 4 | TODO | TODO | Stress Test & QA Lead | TODO |
@@ -33,7 +33,7 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Điều đã hiểu được:
 - Khó khăn và cách xử lý:
 
-## DauHoangMinh-MSSV_CUA_BAN
+## DauHoangMinh-2A202604011
 
 - **Vai trò:** Infra & Sweep Lead (@justapea25). Chủ repo nhóm, là người duy nhất chạy lệnh gọi model.
 - **Phần đã làm (file / commit):**
