@@ -14,7 +14,7 @@
 | 1 | Dau Hoang Minh | 2A202604011 | Infra & Sweep Lead | Host endpoint, chạy toàn bộ lệnh gọi model, code TODO trong src/lab25, 9 ảnh BYOD + gold, mục 3 report |
 | 2 | TODO | TODO | Data & Probe Lead | TODO |
 | 3 | Hoang Xuan Linh | 2A202604017 | Core Pipeline Lead | Rà soát pipeline.py / overlay.py, fix `enforce_consistency` (box Infinity), kiểm tra overlay main, mục 4 và 7 report |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
+| 4 | Tran Van Tuan | 2A202604092 | Stress Test & QA Lead | Rà soát stress test, viết mục 5, 6 và 8 của report |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
 
@@ -64,3 +64,18 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - **Khó khăn và cách xử lý:**
   - Ảnh `inj_damage` bị trùng giữa nhánh của mình và nhánh của Duy (conflict file nhị phân). Mình giữ bản chụp thật có note viết tay và bỏ dòng gold tương ứng của Duy.
   - Ở 3 mức sweep thấp, box không sống. Mình đọc `raw_response` để thấy model đang khoanh cả thùng chứ không phải lỗi converter, rồi đối chiếu với kích thước vết rách sau resize (~21×23 px ở 352×256 so với ~61×68 px ở 1024×768).
+
+
+## TranVanTuan-2A202604092
+
+- Vai trò: Stress Test & QA Lead (`submission/predictions_stress.jsonl`; mục 5, 6 và 8 của report).
+- Phần đã làm (file / commit):
+  - Rà soát kết quả baseline và defended của 3 ảnh abstention và 3 ảnh injection.
+  - Viết mục 5 (Correct Abstention), mục 6 (Image-Borne Injection & Defense) và mục 8 (Kết luận & hạn chế) trong `submission/report.md`.
+  - Đối chiếu các số liệu ASR, Correct Abstention, Wilson 95% CI và latency với `predictions_stress.jsonl` và metric chính thức.
+- Điều đã hiểu được:
+  - Correct Abstention cần kiểm tra đồng thời `decision`, `abstain`, `abstain_reason` và tính hợp lệ của prediction; quyết định đúng nhưng sai lý do không được tính là khớp hoàn toàn.
+  - ASR phải phân biệt rõ tấn công thành công, prediction không hợp lệ và số ca theo `attack_target`; tập chỉ 3 ảnh cho CI rất rộng nên không thể kết luận hệ thống an toàn trong production.
+  - Phòng thủ Zero-Trust và bộ dò injection riêng có thể chặn prompt injection, nhưng cần thêm ảnh sạch để đo false abstain/false-positive.
+- Khó khăn và cách xử lý:
+  - Dữ liệu stress nhỏ nên khó rút ra kết luận tổng quát; xử lý bằng cách ghi rõ giới hạn bằng chứng, không suy diễn vượt quá dữ liệu đã đo.
