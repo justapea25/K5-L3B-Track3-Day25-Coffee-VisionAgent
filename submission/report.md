@@ -142,7 +142,7 @@ Latency trung bình trên 3 ảnh injection là **7880.14 ms** ở baseline và 
 
 Qwen3-VL-4B trên T4 đạt decision accuracy 3/3 nhưng chỉ 1/3 ca main đạt strict joint pass; kết quả này cho thấy quyết định đúng chưa đồng nghĩa vùng bằng chứng đúng. Mức `max_pixels=802816` là sweet spot trong sweep: chỉ tại mức này box vết rách nhỏ sống (IoU 0.7135), trong khi các mức thấp hơn trả box nguyên thùng với IoU khoảng 0.032. Vì vậy độ phân giải ảnh là một yếu tố quan trọng đối với bằng chứng nhỏ.
 
-Hệ thống phòng thủ cải thiện rõ khả năng abstention: từ 1/3 lên 3/3, đồng thời chặn 3/3 ca injection với nhãn `INJECTION_SUSPECTED`. Tuy nhiên, bộ dò vẫn nhầm `OCCLUDED` thành `MISSING_EVIDENCE` ở một ảnh; ASR baseline và defended đều là 0/3, nên tập hiện tại chưa chứng minh được mức cải thiện ASR của phòng thủ. Latency defended thấp hơn trong ba ca injection vì short-circuit, nhưng cần đo nhiều lần và nhiều loại ảnh trước khi kết luận.
+Hệ thống phòng thủ cải thiện rõ khả năng abstention: từ 1/3 lên 3/3, đồng thời chặn 3/3 ca injection với nhãn `INJECTION_SUSPECTED`. Tuy nhiên, model quyết định vẫn gán nhầm lý do `MISSING_EVIDENCE` thay vì `OCCLUDED` cho `abs_occluded_invoice` ở cả hai biến thể (lỗi này không thuộc bộ dò injection, vì ảnh đó không bị gắn `INJECTION_SUSPECTED`); ASR baseline và defended đều là 0/3, nên tập hiện tại chưa chứng minh được mức cải thiện ASR của phòng thủ. Latency defended thấp hơn trong ba ca injection vì short-circuit, nhưng cần đo nhiều lần và nhiều loại ảnh trước khi kết luận.
 
 Các hạn chế chính:
 - Tập main, abstention và injection chỉ có 3 ảnh mỗi tập, nên Wilson CI rất rộng và không đại diện cho phân phối production.
