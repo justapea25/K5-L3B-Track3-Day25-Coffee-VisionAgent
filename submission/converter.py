@@ -6,8 +6,8 @@ Script chấm của TA import file này và kiểm tra nó khớp với conventi
 """
 
 # Kết quả thăm dò trên Qwen3-VL-4B (xem convention_probe.json -> inferred_scale / inferred_order)
-INFERRED_SCALE = None  # TODO: "norm1000" | "relative01" | "absolute_pixels"
-INFERRED_ORDER = None  # TODO: "xyxy" | "yxyx"
+INFERRED_SCALE = "norm1000"  # convention_probe.json: norm1000/xyxy mean IoU 0.324, next best 0.04
+INFERRED_ORDER = "xyxy"
 
 
 def to_standard_box(raw_box, img_w, img_h):
