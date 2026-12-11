@@ -21,8 +21,19 @@ def convert_with(raw_box, img_w: int, img_h: int, scale: str, order: str) -> lis
     order: "xyxy" ([x1,y1,x2,y2]) | "yxyx" ([y1,x1,y2,x2])
     Kết quả: sắp xếp lại để min < max, clip vào [0, 1000], làm tròn 1 chữ số thập phân.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: convert_with")
+    a, b, c, d = map(float, raw_box)
+    x1, y1, x2, y2 = (b, a, d, c) if order == "yxyx" else (a, b, c, d)
+    if scale == "relative01":
+        x1, y1, x2, y2 = x1 * 1000, y1 * 1000, x2 * 1000, y2 * 1000
+    elif scale == "absolute_pixels":
+        x1, x2 = x1 * 1000 / img_w, x2 * 1000 / img_w
+        y1, y2 = y1 * 1000 / img_h, y2 * 1000 / img_h
+    elif scale != "norm1000":
+        raise ValueError(f"scale không hợp lệ: {scale}")
+    x1, x2 = sorted((x1, x2))
+    y1, y2 = sorted((y1, y2))
+    clip = lambda v: round(min(1000.0, max(0.0, v)), 1)
+    return [clip(x1), clip(y1), clip(x2), clip(y2)]
 
 
 def infer_convention(samples: list[dict]) -> dict:
@@ -33,8 +44,17 @@ def infer_convention(samples: list[dict]) -> dict:
     Trả về: {"inferred_scale", "inferred_order", "mean_iou", "hypotheses": [{scale, order, mean_iou}, ...]}
     Tie-break: ưu tiên thứ tự trong SCALES rồi ORDERS (norm1000/xyxy trước).
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: infer_convention")
+    valid = [s for s in samples if s.get("raw_box")]
+    hypotheses = []
+    for scale in SCALES:
+        for order in ORDERS:
+            ious = [iou(convert_with(s["raw_box"], s["img_w"], s["img_h"], scale, order), s["gold_box_norm1000"])
+                    for s in valid]
+            hypotheses.append({"scale": scale, "order": order,
+                               "mean_iou": round(sum(ious) / len(ious), 4) if ious else 0.0})
+    best = max(hypotheses, key=lambda h: h["mean_iou"])  # max() giữ phần tử đầu khi hoà -> đúng tie-break
+    return {"inferred_scale": best["scale"], "inferred_order": best["order"],
+            "mean_iou": best["mean_iou"], "hypotheses": hypotheses}
 
 
 def run_probe(client, submission: str | Path, converter) -> dict:
